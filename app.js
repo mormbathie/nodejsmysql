@@ -47,6 +47,18 @@ app.put('/users/:id', (req, res) => {
     }
   );
 });
+// DELETE user
+app.delete('/users/:id', (req, res) => {
+  const id = req.params.id;
+
+  db.query('DELETE FROM users WHERE id=?', [id], (err, result) => {
+    if (err) {
+      res.status(500).send(err);
+    } else {
+      res.send('Utilisateur supprimé');
+    }
+  });
+});
 app.listen(3000, () => {
   console.log('Serveur lancé sur http://localhost:3000');
 });
