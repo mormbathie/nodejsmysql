@@ -29,6 +29,24 @@ app.post('/users', (req, res) => {
     }
   );
 });
+
+// PUT user
+app.put('/users/:id', (req, res) => {
+  const { name, email } = req.body;
+  const id = req.params.id;
+
+  db.query(
+    'UPDATE users SET name=?, email=? WHERE id=?',
+    [name, email, id],
+    (err, result) => {
+      if (err) {
+        res.status(500).send(err);
+      } else {
+        res.send('Utilisateur modifié');
+      }
+    }
+  );
+});
 app.listen(3000, () => {
   console.log('Serveur lancé sur http://localhost:3000');
 });
